@@ -33,18 +33,18 @@ html,body{margin:0;min-height:100%;font-family:'Cormorant Garamond',Georgia,seri
 /* ===== Intro: closed envelope → open → paper with names ===== */
 #intro{
   position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
-  background:url('images/bg.jpg') center/cover no-repeat;
+  background:#fff; /* hələlik fon yoxdur: images/bg.jpg */
   transition:opacity .9s ease, visibility .9s;
 }
 #intro.gone{opacity:0;visibility:hidden}
 .env-wrap{position:relative;width:min(360px,86vw);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;padding-bottom:40px}
 .env-stage{display:grid;position:relative}
 .env-stage>img{grid-area:1/1;width:100%;height:auto;display:block;transition:opacity 1.8s ease, transform 1.8s ease}
-.env-closed{filter:drop-shadow(0 14px 24px rgba(47,93,143,.25))}
-.env-open{opacity:0;filter:drop-shadow(0 14px 24px rgba(47,93,143,.25))}
+.env-closed{align-self:end;z-index:3;filter:drop-shadow(0 12px 22px rgba(120,100,80,.28))}
+.env-open{opacity:0;filter:drop-shadow(0 12px 22px rgba(120,100,80,.28))}
 .env-stage{position:relative}
-.paper-clip{position:absolute;inset:0;pointer-events:none;clip-path:polygon(-20% -100%,120% -100%,100% 43%,80% 50%,59% 56.5%,41% 56.5%,20% 50%,0 43%)}
-.paper2{position:absolute;left:24%;width:52%;top:26%;height:50%;background:linear-gradient(#f7f4ee,#efeae1);border-radius:3px;box-shadow:0 2px 10px rgba(47,93,143,.25);
+.paper-clip{position:absolute;inset:0;pointer-events:none;clip-path:polygon(-20% -100%,120% -100%,100% 41%,78% 47%,60% 56%,40% 56%,22% 47%,0 41%)}
+.paper2{position:absolute;left:22%;width:56%;top:23.5%;height:55%;background:linear-gradient(#f7f4ee,#efeae1);border-radius:3px;box-shadow:0 2px 10px rgba(47,93,143,.25);
   display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:7%;text-align:center;
   opacity:0;transition:top 2s cubic-bezier(.3,.1,.2,1) .5s, opacity .3s ease .4s}
 .paper2 .inner{opacity:0;transition:opacity 1s ease 1.8s}
@@ -52,7 +52,7 @@ html,body{margin:0;min-height:100%;font-family:'Cormorant Garamond',Georgia,seri
 .paper2 .n{font-family:'Ballet',cursive;font-size:32px;color:var(--wine);line-height:1.05}
 .paper2 .amp{font-family:'Ballet',cursive;font-size:22px;color:var(--gold);margin:0}
 .paper2 .msg{font-size:10px;line-height:1.3;color:var(--wine-deep);margin-top:5px;font-style:italic;padding:0 6%}
-.env-wrap.open .paper2{opacity:1;top:6%}
+.env-wrap.open .paper2{opacity:1;top:4%}
 .env-wrap.open .paper2 .inner{opacity:1}
 .env-wrap.open .env-closed{opacity:0;transform:scale(.98)}
 .env-wrap.open .env-open{opacity:1}
@@ -182,8 +182,8 @@ footer{padding:26px 0 40px;text-align:center}
 <div id="intro">
   <div class="env-wrap" id="envWrap" role="button" tabindex="0" aria-label="Zərfi açın">
     <div class="env-stage">
-      <img class="env-closed" src="images/envelope-closed.png" alt="Bağlı zərf">
-      <img class="env-open" src="images/envelope-open.png" alt="Açıq zərf">
+      <img class="env-closed" src="images/envelope-closed-white.png" alt="Bağlı zərf">
+      <img class="env-open" src="images/envelope-white.png" alt="Açıq zərf">
       <div class="paper-clip"><div class="paper2"><div class="inner">
           <div class="small">Toy dəvətnaməsi</div>
           <div class="n">Yusif</div>
@@ -312,7 +312,7 @@ footer{padding:26px 0 40px;text-align:center}
 
   // ---- Program on a deep wavy line with a heart sliding along it ----
   (function(){
-    var items=[['18:00','Qonaqların qarşılanması'],['18:30','Gəlin-kürəyin gəlişi'],['19:00','Məclisin açılışı'],['19:30','Şam yeməyi'],['21:00','Tort mərasimi']];
+    var items=[['18:00','Qonaqların qarşılanması'],['18:30','Bəy və gəlinin gəlişi'],['19:00','Məclisin açılışı'],['19:30','Şam yeməyi'],['21:00','Tort mərasimi']];
     var step=120, H=items.length*step, W=140, C=70, tl=document.getElementById('tl');
     tl.style.height=H+'px';
     var d='M'+C+' 0 Q'+(C+80)+' '+(step/4)+' '+C+' '+(step/2);
